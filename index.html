@@ -1221,7 +1221,7 @@
   }
 
   // ================= TNT (acende com o isqueiro: botão direito/toque rápido no TNT) =================
-  const TNT = 6, FUSE = 2, BLAST = 3;
+  const TNT = 6, FUSE = 2, BLAST = 5;   // BLAST = alcance máximo da cratera, em blocos
   const fuses = [];                                          // TNT acesos: { x, y, z, t, mesh }
   const flashGeo = new THREE.BoxGeometry(1.02, 1.02, 1.02);
   const flashMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
@@ -1233,8 +1233,18 @@
   }
   function explode(cx, cy, cz) {
     spawnBoom(cx + 0.5, cy + 0.5, cz + 0.5);               // efeito 3D da explosão
+    // Cratera irregular: união de 3 a 6 elipsoides com tamanho, posição e achatamento aleatórios,
+    // e borda "rasgada". Cada explosão gera uma forma diferente.
+    const nb = 3 + ((Math.random() * 4) | 0);
+    const blobs = [{ x: 0, y: 0, z: 0, rx: brand(1.9, 3.5), ry: brand(1.6, 3.5), rz: brand(1.9, 3.5) }];   // núcleo (inclui o TNT)
+    for (let i = 1; i < nb; i++) blobs.push({ x: brand(-2, 2), y: brand(-1.5, 2), z: brand(-2, 2), rx: brand(1.2, 2.7), ry: brand(1, 2.5), rz: brand(1.2, 2.7) });
     for (let dx = -BLAST; dx <= BLAST; dx++) for (let dy = -BLAST; dy <= BLAST; dy++) for (let dz = -BLAST; dz <= BLAST; dz++) {
-      if (dx * dx + dy * dy + dz * dz > BLAST * BLAST + 1) continue;
+      let keep = 0;                                          // chance de este bloco virar parte da cratera
+      for (const bl of blobs) {
+        const u = (dx - bl.x) / bl.rx, v = (dy - bl.y) / bl.ry, w = (dz - bl.z) / bl.rz, d = u * u + v * v + w * w;
+        keep = Math.max(keep, Math.min(1, Math.max(0, (1.25 - d) / 0.45)));   // d<=0.8: sólido; entre 0.8 e 1.25: borda irregular
+      }
+      if (!(dx === 0 && dy === 0 && dz === 0) && Math.random() >= keep) continue;
       const x = cx + dx, y = cy + dy, z = cz + dz;
       if (!inBounds(x, y, z) || y <= 0 || !world[idx(x, y, z)]) continue;   // camada y=0 é indestrutível
       if (world[idx(x, y, z)] === TNT && (dx || dy || dz)) { ignite(x, y, z, 0.3); continue; }   // reação em cadeia
