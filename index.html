@@ -86,6 +86,15 @@
   #gfxList.open { display: block; }
   #gfxList li { max-width: 260px; margin: 4px 0; padding: 10px 14px; font-size: 18px; border: 2px solid #555; border-radius: 6px; cursor: pointer; }
   #gfxList li.sel { border-color: #8fd35f; background: rgba(143,211,95,.2); }
+  #intBtn, #sndBtn { display: flex; align-items: center; gap: 10px; padding: 8px 0; background: none; border: none; color: #fff; font-family: inherit; font-size: 22px; cursor: pointer; }
+  #intArrow, #sndArrow { transition: transform .2s; }
+  #intBtn.open #intArrow, #sndBtn.open #sndArrow { transform: rotate(180deg); }
+  .subList { display: none; margin: 6px 0 0 32px; }
+  .subList.open { display: block; }
+  .subList .setRow { margin: 4px 0; }
+  /* "Recomeçar mundo" fica logo acima de "Voltar ao início", no canto inferior direito */
+  #setBottom { position: absolute; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  #setBottom #backHome, #setBottom .setRow { position: static; margin: 0; }
   #backHome { position: absolute; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 12px 28px; font-family: inherit; font-size: 20px; color: #fff; background: #555; border: 3px solid #fff; border-radius: 6px; cursor: pointer; }
   #helpBox { background: #222; color: #fff; border: 3px solid #fff; border-radius: 8px; padding: 20px 24px; width: 100%; max-width: 460px; max-height: 85vh; overflow-y: auto; touch-action: pan-y; text-align: center; cursor: default; }
   #helpBox h2 { margin: 0 0 12px; font-size: 28px; }
@@ -108,6 +117,30 @@
   /* Botão Idiomas da tela inicial */
   #homeLangBtn { display: block; margin: 0 auto 14px; font-family: inherit; font-size: 22px; padding: 12px 40px; color: #fff; background: #555; border: 3px solid #fff; border-radius: 6px; cursor: pointer; }
   #homeLangBtn:active { background: #444; }
+  #homeSetBtn { display: block; margin: 0 auto 14px; font-family: inherit; font-size: 22px; padding: 12px 40px; color: #fff; background: #555; border: 3px solid #fff; border-radius: 6px; cursor: pointer; }
+  #homeSetBtn:active { background: #444; }
+  /* Opções extras em Configurações */
+  .setRow { display: block; margin: 12px 0 0; padding: 10px 18px; font-family: inherit; font-size: 20px; color: #fff; background: #333; border: 2px solid #777; border-radius: 8px; cursor: pointer; text-align: left; }
+  .setRow:active { background: #444; }
+  #restartBtn { border-color: #e0574f; color: #ffb4ae; }
+  /* Coordenadas (opcional) */
+  #coords { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: none; padding: 4px 12px; background: rgba(0,0,0,.5); color: #fff; border-radius: 8px; font: 14px/1.4 monospace; pointer-events: none; white-space: nowrap; }
+  body.showCoords #coords { display: block; }
+  /* Botão de música (celular) */
+  #bMusic { left: calc(64px + env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); width: 44px; height: 44px; }
+  #bMusic svg { width: 24px; height: 24px; }
+  #bMusic .slash { display: none; }
+  #bMusic.off .slash { display: block; }
+  #bMusic.off svg { opacity: .7; }
+  /* Confirmação de recomeçar o mundo */
+  #confirm { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.7); z-index: 40; padding: 16px; box-sizing: border-box; }
+  #confirm.open { display: flex; }
+  #confirmBox { background: #222; color: #fff; border: 3px solid #fff; border-radius: 14px; padding: 20px 22px; max-width: 380px; text-align: center; }
+  #confirmTxt { margin: 0 0 18px; font-size: 18px; line-height: 1.4; }
+  #confirmBtns { display: flex; gap: 12px; justify-content: center; }
+  #confirmBtns button { font-family: inherit; font-size: 18px; padding: 10px 26px; border-radius: 8px; border: 2px solid #fff; color: #fff; cursor: pointer; }
+  #confirmNo { background: #555; }
+  #confirmYes { background: #b3261e; }
   #langModal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.7); z-index: 20; padding: 16px; box-sizing: border-box; }
   #langModal.open { display: flex; }
   #langBox { position: relative; background: #222; color: #fff; border: 3px solid #fff; border-radius: 8px; padding: 44px 24px 20px; width: 100%; max-width: 300px; cursor: default; }
@@ -121,9 +154,11 @@
 <div id="boomFlash"></div>
 <div id="cross"></div>
 <div id="name"></div>
+<div id="coords"></div>
 <div id="hotbar"></div>
 <div id="touchUI">
   <div id="joy"><div id="knob"></div></div>
+  <div class="tbtn" id="bMusic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/><path class="slash" d="M3 3L21 21"/></svg></div>
   <div class="tbtn" id="bDown">↓</div>
   <div class="tbtn" id="bJump">⤒</div>
   <div class="tbtn" id="bPause"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
@@ -133,6 +168,7 @@
   <button id="playBtn">Jogar</button>
   <button id="helpBtn">Como jogar</button>
   <button id="homeLangBtn"><span>Idiomas</span></button>
+  <button id="homeSetBtn">Configurações</button>
   <div id="langModal">
     <div id="langBox">
       <button id="langModalClose" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -153,6 +189,8 @@
         <li>Voar: aperte pular 2 vezes (de novo para parar)</li>
         <li>Shift: descer ao voar</li>
         <li>E: abrir inventário</li>
+        <li>M: ligar/desligar a música</li>
+        <li>C: mostrar/ocultar coordenadas</li>
         <li>Esc: pausar</li>
       </ul>
       <h3>Celular</h3>
@@ -164,6 +202,7 @@
         <li>Voar: aperte pular 2 vezes (de novo para parar)</li>
         <li>Botão ↓: descer ao voar</li>
         <li>Botão +: abrir inventário</li>
+        <li>Engrenagem: música, coordenadas e recomeçar mundo</li>
       </ul>
     </div>
     <button id="helpClose">Fechar</button>
@@ -188,6 +227,13 @@
   </div>
 </div>
 
+<div id="confirm">
+  <div id="confirmBox">
+    <p id="confirmTxt">Recomeçar o mundo? Isso apaga suas construções e cria um mundo novo.</p>
+    <div id="confirmBtns"><button id="confirmNo">Não</button><button id="confirmYes">Sim</button></div>
+  </div>
+</div>
+
 <div id="settings">
   <h2 id="setTitle">Configurações</h2>
   <button id="setClose" aria-label="Fechar"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -195,7 +241,14 @@
   <ul id="langList"><li class="sel">Português BR</li><li>Inglês</li><li>Espanhol</li></ul>
   <button id="gfxBtn"><svg id="gfxArrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span>Gráficos</span></button>
   <ul id="gfxList"><li>Baixo</li><li>Médio</li><li class="sel">Alto</li></ul>
-  <button id="backHome">Voltar ao início</button>
+  <button id="intBtn"><svg id="intArrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span>Interface</span></button>
+  <div id="intList" class="subList"><button id="coordBtn" class="setRow"><span></span></button></div>
+  <button id="sndBtn"><svg id="sndArrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span>Som</span></button>
+  <div id="sndList" class="subList"><button id="musicBtn" class="setRow"><span></span></button></div>
+  <div id="setBottom">
+    <button id="restartBtn" class="setRow"><span>Recomeçar mundo</span></button>
+    <button id="backHome">Voltar ao início</button>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -276,7 +329,11 @@
   // ---------- Geração procedural do terreno ----------
   // Ruído com semente fixa (o mesmo mundo a cada abertura): planícies, colinas, montanhas com cristas,
   // bacias baixas e desertos, em regiões grandes e diferentes entre si (sem repetição).
-  const SEED = 1337;
+  // Semente do mundo: 1337 por padrão; "Recomeçar mundo" grava uma nova semente e o relevo muda
+  const SEED = (() => {
+    try { const sv = JSON.parse(localStorage.getItem('blockway-save-v1')); if (sv && Number.isInteger(sv.seed)) return sv.seed; } catch (e) {}
+    return 1337;
+  })();
   const hash2 = (ix, iz) => {
     let h = (Math.imul(ix, 374761393) + Math.imul(iz, 668265263) + Math.imul(SEED, 144665)) | 0;
     h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -373,8 +430,8 @@
     { d: [0, 0, -1], v: [[1,0,0],[0,0,0],[0,1,0],[1,1,0]], b: 0.7 },
   ];
   const UV = [[0,0],[1,0],[1,1],[0,1]];
-  // ---------- Chunks: o mundo é dividido em pedaços de 16x16 colunas; só os próximos do jogador têm malha ----------
-  const CS = 16, NCX = Math.ceil(W / CS), NCZ = Math.ceil(D / CS);
+  // ---------- Chunks: o mundo é dividido em pedaços de 6x6 colunas; só os próximos do jogador têm malha ----------
+  const CS = 6, NCX = Math.ceil(W / CS), NCZ = Math.ceil(D / CS);
   const chunks = new Map();   // chave (cx + cz*NCX) -> lista de malhas do chunk
 
   function unloadChunk(key) {
@@ -444,7 +501,7 @@
     }
     if (!missing.length) return;
     missing.sort((a, b) => a[0] - b[0]);
-    const budget = chunkFirst ? missing.length : 2;   // 1º quadro: tudo ao redor; depois 2 por quadro
+    const budget = chunkFirst ? missing.length : 12;   // 1º quadro: tudo ao redor; depois 12 por quadro (chunks pequenos)
     for (let i = 0; i < Math.min(budget, missing.length); i++) buildChunk(missing[i][1], missing[i][2]);
     chunkFirst = false;
   }
@@ -488,7 +545,7 @@
   const settings = document.getElementById('settings');
   const langBtn = document.getElementById('langBtn'), langList = document.getElementById('langList');
   const gfxBtn = document.getElementById('gfxBtn'), gfxList = document.getElementById('gfxList');
-  const collapseLang = () => { langBtn.classList.remove('open'); langList.classList.remove('open'); gfxBtn.classList.remove('open'); gfxList.classList.remove('open'); };
+  const collapseLang = () => { langBtn.classList.remove('open'); langList.classList.remove('open'); gfxBtn.classList.remove('open'); gfxList.classList.remove('open'); intBtn.classList.remove('open'); intList.classList.remove('open'); sndBtn.classList.remove('open'); sndList.classList.remove('open'); };
   langBtn.addEventListener('click', () => { langBtn.classList.toggle('open'); langList.classList.toggle('open'); });
   // Gráficos: resolução (pixel ratio) e distância de visão (névoa/câmera) conforme a opção: 0 = Baixo, 1 = Médio, 2 = Alto
   const GFX = [
@@ -524,7 +581,12 @@
       'Português BR': 'Brazilian Portuguese', 'Inglês': 'English', 'Espanhol': 'Spanish',
       'Grama': 'Grass', 'Terra': 'Dirt', 'Pedra': 'Stone', 'Madeira': 'Wood', 'Areia': 'Sand', 'Cascalho': 'Gravel', 'O BlockWay é um jogo feito 100% com IA': 'BlockWay is a game made 100% with AI',
       'Nota: esse jogo ainda está na fase inicial, então é normal encontrar bugs ou erros. Mas serão corrigidos aos poucos.': 'Note: this game is still in its early stage, so it is normal to find bugs or errors. But they will be fixed little by little.',
-      'Traduzir': 'Translate', 'Isqueiro': 'Lighter', 'Inventário': 'Inventory',
+      'Traduzir': 'Translate',
+      'Música': 'Music', 'Interface': 'Interface', 'Som': 'Sound', 'Coordenadas': 'Coordinates', 'Ligado': 'On', 'Desligado': 'Off', 'Recomeçar mundo': 'Restart world',
+      'Recomeçar o mundo? Isso apaga suas construções e cria um mundo novo.': 'Restart the world? This erases your builds and creates a new world.',
+      'Sim': 'Yes', 'Não': 'No',
+      'M: ligar/desligar a música': 'M: music on/off', 'C: mostrar/ocultar coordenadas': 'C: show/hide coordinates',
+      'Engrenagem: música, coordenadas e recomeçar mundo': 'Gear: music, coordinates and restart world', 'Isqueiro': 'Lighter', 'Inventário': 'Inventory',
       'Gráficos': 'Graphics', 'Baixo': 'Low', 'Médio': 'Medium', 'Alto': 'High'
     },
     es: {
@@ -541,7 +603,12 @@
       'Português BR': 'Portugués BR', 'Inglês': 'Inglés', 'Espanhol': 'Español',
       'Grama': 'Hierba', 'Terra': 'Tierra', 'Pedra': 'Piedra', 'Madeira': 'Madera', 'Areia': 'Arena', 'Cascalho': 'Grava', 'O BlockWay é um jogo feito 100% com IA': 'BlockWay es un juego hecho 100% con IA',
       'Nota: esse jogo ainda está na fase inicial, então é normal encontrar bugs ou erros. Mas serão corrigidos aos poucos.': 'Nota: este juego todavía está en fase inicial, por lo que es normal encontrar bugs o errores. Pero se irán corrigiendo poco a poco.',
-      'Traduzir': 'Traducir', 'Isqueiro': 'Encendedor', 'Inventário': 'Inventario',
+      'Traduzir': 'Traducir',
+      'Música': 'Música', 'Interface': 'Interfaz', 'Som': 'Sonido', 'Coordenadas': 'Coordenadas', 'Ligado': 'Activado', 'Desligado': 'Desactivado', 'Recomeçar mundo': 'Reiniciar mundo',
+      'Recomeçar o mundo? Isso apaga suas construções e cria um mundo novo.': '¿Reiniciar el mundo? Esto borra tus construcciones y crea un mundo nuevo.',
+      'Sim': 'Sí', 'Não': 'No',
+      'M: ligar/desligar a música': 'M: activar/desactivar la música', 'C: mostrar/ocultar coordenadas': 'C: mostrar/ocultar coordenadas',
+      'Engrenagem: música, coordenadas e recomeçar mundo': 'Engranaje: música, coordenadas y reiniciar mundo', 'Isqueiro': 'Encendedor', 'Inventário': 'Inventario',
       'Gráficos': 'Gráficos', 'Baixo': 'Bajo', 'Médio': 'Medio', 'Alto': 'Alto'
     }
   };
@@ -559,7 +626,7 @@
   document.getElementById('popTranslate').addEventListener('click', () => popLangList.classList.toggle('open'));
   document.getElementById('popClose').addEventListener('click', () => popEl.classList.remove('open'));
   const langItems = [...langList.querySelectorAll('li'), ...homeLangList.querySelectorAll('li'), ...popLangList.querySelectorAll('li')];
-  const i18nEls = [...document.querySelectorAll('#playBtn, #helpBtn, #helpBox h2, #helpBox h3, #helpBox li, #helpClose, #setTitle, #backHome, #langBtn span, #homeLangBtn span, #langList li, #homeLangList li, #gfxBtn span, #gfxList li, #invBox h2, #popTitle, #popNote, #popTranslate, #popLangList li')];
+  const i18nEls = [...document.querySelectorAll('#playBtn, #helpBtn, #helpBox h2, #helpBox h3, #helpBox li, #helpClose, #setTitle, #backHome, #langBtn span, #homeLangBtn span, #langList li, #homeLangList li, #gfxBtn span, #gfxList li, #invBox h2, #popTitle, #popNote, #popTranslate, #popLangList li, #restartBtn span, #intBtn span, #sndBtn span, #confirmTxt, #confirmYes, #confirmNo, #homeSetBtn')];
   function applyLang(code) {
     lang = code;
     document.documentElement.lang = HTML_LANG[code];
@@ -571,6 +638,7 @@
     document.getElementById('langModalClose').setAttribute('aria-label', tr('Fechar'));
     document.getElementById('invClose').setAttribute('aria-label', tr('Fechar'));
     document.getElementById('popClose').setAttribute('aria-label', tr('Fechar'));
+    refreshToggles();                                       // textos dinâmicos: Música/Coordenadas Ligado/Desligado
     select(sel);                                            // atualiza o nome do bloco na tela
   }
   langItems.forEach(li => li.addEventListener('click', () => {
@@ -578,7 +646,38 @@
     langItems.forEach(o => o.classList.toggle('sel', LANGS[[...o.parentNode.children].indexOf(o)] === code));
     applyLang(code); saved.lang = code; save();
   }));
-  document.getElementById('setClose').addEventListener('click', () => { collapseLang(); settings.classList.remove('open'); locked = true; });
+  // ===== Opções: música, coordenadas, recomeçar mundo =====
+  let settingsFromTitle = false;                              // aberto pela tela inicial? então fechar não retoma o jogo
+  const musicBtn = document.getElementById('musicBtn'), coordBtn = document.getElementById('coordBtn');
+  const bMusic = document.getElementById('bMusic'), coordsEl = document.getElementById('coords'), confirmEl = document.getElementById('confirm');
+  function refreshToggles() {
+    const on = saved.music !== false, co = saved.coords === true;
+    musicBtn.firstChild.textContent = tr('Música') + ': ' + tr(on ? 'Ligado' : 'Desligado');
+    coordBtn.firstChild.textContent = tr('Coordenadas') + ': ' + tr(co ? 'Ligado' : 'Desligado');
+    bMusic.classList.toggle('off', !on);
+    document.body.classList.toggle('showCoords', co);
+  }
+  function toggleMusic() { saved.music = (saved.music === false); save(); refreshToggles(); audioInit(); }
+  function toggleCoords() { saved.coords = !(saved.coords === true); save(); refreshToggles(); }
+  // grupos recolhíveis "Interface" (Coordenadas) e "Som" (Música)
+  const intBtn = document.getElementById('intBtn'), intList = document.getElementById('intList');
+  const sndBtn = document.getElementById('sndBtn'), sndList = document.getElementById('sndList');
+  intBtn.addEventListener('click', () => { intBtn.classList.toggle('open'); intList.classList.toggle('open'); });
+  sndBtn.addEventListener('click', () => { sndBtn.classList.toggle('open'); sndList.classList.toggle('open'); });
+  musicBtn.addEventListener('click', toggleMusic);
+  coordBtn.addEventListener('click', toggleCoords);
+  bMusic.addEventListener('touchstart', e => { toggleMusic(); e.preventDefault(); }, { passive: false });
+  document.getElementById('homeSetBtn').addEventListener('click', () => { settingsFromTitle = true; settings.classList.add('open'); });
+  // Recomeçar mundo: pede confirmação, grava uma semente nova, apaga as construções e recarrega
+  document.getElementById('restartBtn').addEventListener('click', () => confirmEl.classList.add('open'));
+  document.getElementById('confirmNo').addEventListener('click', () => confirmEl.classList.remove('open'));
+  document.getElementById('confirmYes').addEventListener('click', () => {
+    saved.seed = 1 + Math.floor(Math.random() * 2147483646);
+    saved.edits = {}; saved.terrain = 2; saved.fires = [];
+    writeSave();
+    location.reload();
+  });
+  document.getElementById('setClose').addEventListener('click', () => { collapseLang(); settings.classList.remove('open'); if (!settingsFromTitle) locked = true; settingsFromTitle = false; });
   document.getElementById('backHome').addEventListener('click', () => { collapseLang(); settings.classList.remove('open'); overlay.style.display = 'flex'; });
   const cvs = renderer.domElement;
   let locked = false;
@@ -616,6 +715,8 @@
     keys[code] = true;
     if (code >= 'Digit1' && code <= 'Digit8') select(+code.slice(5) - 1);
     if (code === 'KeyE' && !e.repeat) { if (invEl.classList.contains('open')) closeInv(); else if (locked) openInv(); }
+    if (code === 'KeyM' && !e.repeat && locked) toggleMusic();
+    if (code === 'KeyC' && !e.repeat && locked) toggleCoords();
     if (code === 'Space') { e.preventDefault(); if (!e.repeat && locked) tapJump(); }
   });
   addEventListener('keyup', e => keys[keyCode(e)] = false);
@@ -676,7 +777,9 @@
     }
     select(sel); closeInv();
   }
+  let invOpenedAt = 0;                                 // evita que o clique do próprio toque que abriu feche o inventário
   function openInv() {
+    invOpenedAt = performance.now();
     invEl.classList.add('open');
     locked = false; touchJump = false; joy.x = joy.y = 0; stopBreak();
     if (document.exitPointerLock) document.exitPointerLock();
@@ -686,7 +789,7 @@
     if (isTouch) locked = true; else cvs.requestPointerLock();
   }
   document.getElementById('invClose').addEventListener('click', closeInv);
-  invEl.addEventListener('click', e => { if (e.target === invEl) closeInv(); });
+  invEl.addEventListener('click', e => { if (e.target === invEl && performance.now() - invOpenedAt > 450) closeInv(); });
   // Se o navegador recusar travar o mouse de volta, mostra a tela inicial
   document.addEventListener('pointerlockerror', () => { if (!locked && !invEl.classList.contains('open')) overlay.style.display = 'flex'; });
   // Idioma padrão ao abrir o jogo: inglês (marca a opção nas duas listas e traduz tudo)
@@ -747,17 +850,22 @@
     const r = target(); if (!r) return;
     if (button === 0) {
       const [x, y, z] = r.hit;
-      if (y > 0) { world[idx(x, y, z)] = 0; rebuild(x, z); saved.edits[idx(x, y, z)] = 0; save(); }       // camada y=0 é indestrutível
+      if (y > 0) { const bt = world[idx(x, y, z)]; world[idx(x, y, z)] = 0; rebuild(x, z); saved.edits[idx(x, y, z)] = 0; save(); playBreak(bt); spawnBreakParticles(x, y, z, bt); }       // camada y=0 é indestrutível
     } else if (button === 2) {
       const item = hot[sel];
       if (!item) return;                                    // slot vazio
-      if (item === LIGHTER) { if (getB(r.hit[0], r.hit[1], r.hit[2]) === TNT) ignite(r.hit[0], r.hit[1], r.hit[2]); return; }
+      if (item === LIGHTER) {
+        const hx = r.hit[0], hy = r.hit[1], hz = r.hit[2];
+        if (getB(hx, hy, hz) === TNT) ignite(hx, hy, hz);                                 // no TNT: continua acendendo o TNT
+        else if (r.prev && r.prev[0] === hx && r.prev[1] === hy + 1 && r.prev[2] === hz) lightFire(hx, hy, hz);   // só na face de cima
+        return;
+      }
       if (!r.prev) return;
       const [x, y, z] = r.prev;
       if (!inBounds(x, y, z)) return;
       // Não permite colocar bloco dentro do próprio jogador
       world[idx(x, y, z)] = item;
-      if (collides(player.pos)) world[idx(x, y, z)] = 0; else { rebuild(x, z); saved.edits[idx(x, y, z)] = item; save(); }
+      if (collides(player.pos)) world[idx(x, y, z)] = 0; else { rebuild(x, z); saved.edits[idx(x, y, z)] = item; save(); playPlace(item, getB(r.hit[0], r.hit[1], r.hit[2])); }
     }
   }
 
@@ -832,7 +940,7 @@
   bJump.addEventListener('touchend', () => touchJump = false);
   bJump.addEventListener('touchcancel', () => touchJump = false);
   bPause.addEventListener('touchstart', e => {
-    e.preventDefault(); locked = false; joy.x = joy.y = 0; touchJump = false; settings.classList.add('open');
+    e.preventDefault(); locked = false; joy.x = joy.y = 0; touchJump = false; settingsFromTitle = false; settings.classList.add('open');
   }, { passive: false });
 
   // ================= OVELHAS =================
@@ -1062,6 +1170,249 @@
   }
   const updateHens = (dt, t) => henUpdaters.forEach(f => f(dt, t));
 
+  // ================= SONS (WebAudio, sintetizados na hora: não usa arquivos) =================
+  // Cada bloco tem o seu som ao ser colocado, e o som muda conforme a superfície em que ele é colocado.
+  let actx = null, master = null, noiseBuf = null, outDest = null;   // outDest: saída temporária (usada no som de quebrar)
+  function audioInit() {
+    if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    actx = new AC();
+    master = actx.createGain(); master.gain.value = 0.6; master.connect(actx.destination);
+    initMusic();
+    noiseBuf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  // o navegador só libera o áudio depois de um toque/clique/tecla do jogador
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, audioInit, { capture: true, passive: true }));
+
+  function audioReady() {
+    if (!actx) return false;
+    if (actx.state === 'suspended') { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); }
+    return true;
+  }
+  const env = (g, t, peak, dur) => {            // volume sobe rápido e cai exponencialmente
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.003 + dur);
+  };
+  function noiseHit(t, dur, type, freq, q, peak, dest) {      // golpe de ruído filtrado
+    const src = actx.createBufferSource(); src.buffer = noiseBuf;
+    const f = actx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = actx.createGain(); env(g, t, peak, dur);
+    src.connect(f); f.connect(g); g.connect(dest || outDest || master);
+    src.start(t, Math.random() * 1.5, dur + 0.05);
+  }
+  function toneHit(t, type, f0, f1, dur, peak, dest) {         // tom que desliza de f0 até f1
+    const o = actx.createOscillator(); o.type = type;
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(f1, 20), t + dur);
+    const g = actx.createGain(); env(g, t, peak, dur);
+    o.connect(g); g.connect(dest || outDest || master); o.start(t); o.stop(t + dur + 0.05);
+  }
+
+  // Som próprio de cada bloco (v = variação leve de tom para não soar idêntico toda vez)
+  const BLOCK_SND = {
+    1: (t, v) => { noiseHit(t, .09, 'bandpass', 3200 * v, .8, .5); noiseHit(t, .12, 'lowpass', 500, .7, .35); toneHit(t, 'sine', 140 * v, 80, .1, .25); },        // grama: farfalhar macio
+    2: (t, v) => { noiseHit(t, .14, 'lowpass', 380 * v, .7, .7); toneHit(t, 'sine', 120 * v, 60, .14, .5); },                                                     // terra: baque abafado
+    3: (t, v) => { noiseHit(t, .05, 'bandpass', 3500 * v, 1.5, .6); toneHit(t, 'triangle', 900 * v, 400, .06, .35); toneHit(t, 'square', 300 * v, 150, .08, .2); }, // pedra: estalo duro
+    4: (t, v) => { toneHit(t, 'triangle', 240 * v, 200, .16, .6); noiseHit(t, .07, 'bandpass', 900, 3, .35); toneHit(t, 'sine', 480 * v, 400, .1, .2); },        // madeira: toc oco
+    5: (t, v) => { noiseHit(t, .16, 'bandpass', 1800 * v, .5, .45); noiseHit(t, .1, 'highpass', 4000, .5, .15); },                                                // areia: chiado suave
+    6: (t, v) => { toneHit(t, 'square', 170 * v, 90, .12, .25); noiseHit(t, .1, 'lowpass', 700, .7, .3); toneHit(t, 'triangle', 1200 * v, 900, .04, .12); },       // TNT: tum oco com tique
+    8: (t, v) => { for (let k = 0; k < 6; k++) noiseHit(t + k * .018 * Math.random() * 2, .03, 'bandpass', (2200 + Math.random() * 1500) * v, 4, .4); }           // cascalho: pedrinhas
+  };
+  // Camada extra que depende da superfície onde o bloco foi colocado (mais baixa que o som do bloco)
+  const SURF_SND = {
+    1: t => { toneHit(t, 'sine', 90, 60, .1, .18); noiseHit(t, .08, 'lowpass', 600, .7, .1); },       // sobre grama: macio
+    2: t => { toneHit(t, 'sine', 80, 50, .12, .22); },                                                 // sobre terra: grave
+    3: t => { toneHit(t, 'triangle', 1400, 900, .05, .12); toneHit(t, 'sine', 180, 120, .1, .1); },   // sobre pedra: tilintar duro
+    4: t => { toneHit(t, 'triangle', 150, 120, .15, .22); },                                           // sobre madeira: oco
+    5: t => { noiseHit(t, .12, 'lowpass', 900, .5, .1); },                                             // sobre areia: abafado
+    6: t => { toneHit(t, 'square', 110, 80, .1, .12); },                                               // sobre TNT: metálico baixo
+    8: t => { for (let k = 0; k < 3; k++) noiseHit(t + k * .02, .03, 'bandpass', 2600 + Math.random() * 1200, 4, .15); }  // sobre cascalho: grãos
+  };
+  function playPlace(block, surface) {
+    if (!audioReady() || !BLOCK_SND[block]) return;
+    const t = actx.currentTime, v = 0.94 + Math.random() * 0.12;
+    BLOCK_SND[block](t, v);
+    if (SURF_SND[surface]) SURF_SND[surface](t + 0.01);
+  }
+
+
+  // Som de quebrar: parte do mesmo som do bloco ao ser colocado (mais grave) + uma camada de "desmanchar", para combinarem
+  const BREAK_EXTRA = {
+    1: t => { noiseHit(t + .03, .14, 'bandpass', 2600, .8, .3); },                                                                                     // grama: farfalhar mais longo
+    2: t => { noiseHit(t + .02, .18, 'lowpass', 500, .6, .4); toneHit(t, 'sine', 90, 45, .18, .35); },                                                  // terra: desmancha
+    3: t => { noiseHit(t, .12, 'bandpass', 2000, 1, .5); toneHit(t, 'sawtooth', 220, 90, .1, .2); noiseHit(t + .06, .1, 'highpass', 3500, .7, .25); },  // pedra: racha
+    4: t => { toneHit(t, 'sawtooth', 300, 120, .12, .25); noiseHit(t + .02, .1, 'bandpass', 1200, 2, .3); },                                            // madeira: estala
+    5: t => { noiseHit(t + .02, .25, 'bandpass', 1400, .4, .4); },                                                                                     // areia: escorre
+    6: t => { toneHit(t, 'square', 120, 60, .15, .25); noiseHit(t, .12, 'lowpass', 500, .7, .3); },                                                    // TNT: oco
+    8: t => { for (let k = 0; k < 8; k++) noiseHit(t + k * .02 + Math.random() * .02, .035, 'bandpass', 1800 + Math.random() * 2200, 4, .35); }        // cascalho: desabando
+  };
+  // Ganho de cada bloco ao quebrar: os sons de ruído (cascalho, areia, grama) eram baixos demais e quase não se ouviam
+  const BREAK_GAIN = { 1: 2.7, 2: 1.5, 3: 1.8, 4: 2.3, 5: 3.6, 6: 2.1, 8: 7 };
+  function playBreak(block) {
+    if (!audioReady() || !BLOCK_SND[block]) return;
+    const t = actx.currentTime;
+    const bg = actx.createGain(); bg.gain.value = BREAK_GAIN[block] || 1; bg.connect(master);
+    outDest = bg;                                   // tudo o que soa abaixo sai por este ganho
+    try { BLOCK_SND[block](t, 0.82); if (BREAK_EXTRA[block]) BREAK_EXTRA[block](t); } finally { outDest = null; }
+  }
+
+  // Passos: curtos e baixos, cada bloco tem o seu (m = força: 1 = passo, 1.6 = pouso de um pulo)
+  const STEP_SND = {
+    1: (t, v, m) => { noiseHit(t, .06, 'bandpass', 3000 * v, .8, .22 * m); noiseHit(t, .05, 'lowpass', 500, .7, .12 * m); },                          // grama
+    2: (t, v, m) => { noiseHit(t, .08, 'lowpass', 350 * v, .7, .35 * m); toneHit(t, 'sine', 100 * v, 60, .08, .25 * m); },                             // terra
+    3: (t, v, m) => { noiseHit(t, .04, 'bandpass', 2800 * v, 1.5, .3 * m); toneHit(t, 'triangle', 700 * v, 350, .05, .18 * m); },                      // pedra
+    4: (t, v, m) => { toneHit(t, 'triangle', 200 * v, 170, .09, .35 * m); noiseHit(t, .05, 'bandpass', 800, 3, .2 * m); },                             // madeira
+    5: (t, v, m) => { noiseHit(t, .1, 'bandpass', 1500 * v, .5, .25 * m); },                                                                           // areia
+    6: (t, v, m) => { toneHit(t, 'square', 140 * v, 90, .07, .15 * m); },                                                                              // TNT
+    8: (t, v, m) => { for (let k = 0; k < 3; k++) noiseHit(t + k * .015, .03, 'bandpass', (2200 + Math.random() * 1200) * v, 4, .25 * m); }            // cascalho
+  };
+  function playStep(block, m) {
+    if (!audioReady() || !STEP_SND[block]) return;
+    STEP_SND[block](actx.currentTime, 0.92 + Math.random() * 0.16, m || 1);
+  }
+  let stepDist = 1.4, groundT = 0, airTime = 0;     // distância andada, tempo "no chão" e tempo no ar
+  const blockBelow = () => getB(Math.floor(player.pos.x), Math.floor(player.pos.y - 0.05), Math.floor(player.pos.z));
+
+  // Pulo: um "bip" leve que sobe de tom
+  function playJump() {
+    if (!audioReady()) return;
+    const t = actx.currentTime;
+    toneHit(t, 'sine', 280, 520, .1, .12); noiseHit(t, .05, 'lowpass', 900, .6, .1);
+  }
+
+  // Explosão do TNT: estalo inicial + estrondo grave + ruído que "abafa" + faíscas; mais baixa quanto mais longe
+  function playExplosion(dist) {
+    if (!audioReady()) return;
+    const vol = Math.max(0.15, 1 - dist / 60), t = actx.currentTime;
+    const out = actx.createGain(); out.gain.value = vol; out.connect(master);
+    noiseHit(t, .09, 'highpass', 2000, .7, .8, out);                                        // estalo
+    toneHit(t, 'sine', 95, 26, 1.1, 1, out);                                                // estrondo grave
+    toneHit(t, 'sawtooth', 70, 30, .5, .35, out);
+    const src = actx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;          // rumor que vai ficando grave
+    const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.8;
+    f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(110, t + 1.6);
+    const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1.1, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+    src.connect(f); f.connect(g); g.connect(out); src.start(t, 0); src.stop(t + 1.8);
+    for (let k = 0; k < 9; k++)                                                             // estalos de detritos caindo
+      noiseHit(t + 0.12 + Math.random() * 0.7, .05, 'bandpass', 1200 + Math.random() * 3000, 3, .25, out);
+  }
+
+  // ================= MÚSICA DE FUNDO (sintetizada): tema calmo de dia, tema sereno de noite =================
+  const midiHz = n => 440 * Math.pow(2, (n - 69) / 12);
+  const THEMES = {
+    day:   { bpm: 76, chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], scale: [72, 74, 76, 79, 81, 84], pLead: .6, type: 'triangle', ring: 1.3 },   // dó maior
+    night: { bpm: 54, chords: [[57, 60, 64], [53, 57, 60], [48, 52, 55], [52, 55, 59]], scale: [69, 72, 74, 76, 79, 81], pLead: .35, type: 'sine', ring: 2.8 }       // lá menor
+  };
+  let musicGain = null, busDay = null, busNight = null, curTheme = 'day', skyLight = 1, musicRunning = false, lastMusicOn = null, nextBeat = 0, beatNo = 0;
+  function initMusic() {
+    musicGain = actx.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
+    busDay = actx.createGain(); busNight = actx.createGain();
+    busDay.gain.value = 1; busNight.gain.value = 0;
+    busDay.connect(musicGain); busNight.connect(musicGain);
+  }
+  function padNote(t, midi, dur, bus, vol) {                 // nota longa e suave (duas ondas levemente desafinadas)
+    const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1100;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 1.2);
+    g.gain.setValueAtTime(vol, t + dur - 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 1.4);
+    [-4, 4].forEach(c => {
+      const o = actx.createOscillator(); o.type = 'sine'; o.frequency.value = midiHz(midi); o.detune.value = c;
+      o.connect(f); o.start(t); o.stop(t + dur + 1.5);
+    });
+    f.connect(g); g.connect(bus);
+  }
+  function pluckNote(t, midi, bus, vol, dur, type) {         // nota curta que vai sumindo (melodia)
+    const o = actx.createOscillator(); o.type = type; o.frequency.value = midiHz(midi);
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function scheduleBeat(name, t) {
+    const th = THEMES[name], bus = name === 'day' ? busDay : busNight, spb = 60 / th.bpm;
+    if (beatNo % 4 === 0) {                                  // a cada 4 tempos muda o acorde
+      const ch = th.chords[(beatNo / 4) % th.chords.length];
+      ch.forEach(m => padNote(t, m, spb * 4, bus, 0.045));
+      pluckNote(t, ch[0] - 12, bus, 0.09, spb * 3.5, 'sine');
+    }
+    if (Math.random() < th.pLead) {                          // melodia esparsa em escala pentatônica
+      const note = th.scale[(Math.random() * th.scale.length) | 0];
+      pluckNote(t + Math.random() * 0.04, note, bus, 0.07, th.ring, th.type);
+      if (name === 'night' && Math.random() < .4) pluckNote(t + .02, note + 12, bus, 0.02, th.ring, 'sine');   // brilho de sino
+    }
+    beatNo++;
+  }
+  function musicTick() {                                     // chamado a cada quadro: agenda as próximas notas
+    if (!actx || !musicGain || actx.state !== 'running') return;
+    const on = saved.music !== false, now = actx.currentTime;
+    if (on !== lastMusicOn) { lastMusicOn = on; musicGain.gain.setTargetAtTime(on ? 0.45 : 0, now, 0.4); }
+    const want = skyLight > 0.5 ? 'day' : 'night';          // dia ou noite, conforme o céu
+    if (want !== curTheme) {
+      curTheme = want;
+      busDay.gain.setTargetAtTime(want === 'day' ? 1 : 0, now, 1.5);
+      busNight.gain.setTargetAtTime(want === 'night' ? 1 : 0, now, 1.5);
+      beatNo = 0; nextBeat = now + 0.3;
+    }
+    if (!on) { musicRunning = false; return; }
+    if (!musicRunning) { musicRunning = true; nextBeat = now + 0.3; beatNo = 0; }
+    while (nextBeat < now + 1.2) { scheduleBeat(curTheme, nextBeat); nextBeat += 60 / THEMES[curTheme].bpm; }
+  }
+  // pausa o som quando a aba fica em segundo plano
+  document.addEventListener('visibilitychange', () => {
+    if (!actx) return;
+    const r = document.hidden ? actx.suspend() : actx.resume(); if (r && r.catch) r.catch(() => {});
+  });
+
+  // ================= PARTÍCULAS AO QUEBRAR BLOCOS =================
+  const MAXP = 400;
+  const partMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const partMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), partMat, MAXP);
+  partMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  partMesh.setColorAt(0, new THREE.Color(1, 1, 1));         // cria o buffer de cores logo de início
+  partMesh.frustumCulled = false; partMesh.count = 0; scene.add(partMesh);
+  const PF = ['x', 'y', 'z', 'vx', 'vy', 'vz', 'life', 'size', 'r', 'g', 'b'];
+  const P = {}; PF.forEach(k => P[k] = new Float32Array(MAXP));
+  let pn = 0;
+  const pDummy = new THREE.Object3D(), pCol = new THREE.Color();
+  function spawnBreakParticles(x, y, z, block) {             // pedacinhos com a cor do bloco quebrado
+    const t = TYPES[block]; if (!t || !t.c) return;
+    for (let i = 0; i < 16 && pn < MAXP; i++) {
+      const k = pn++, sh = 0.75 + Math.random() * 0.4;
+      P.x[k] = x + 0.2 + Math.random() * 0.6; P.y[k] = y + 0.2 + Math.random() * 0.6; P.z[k] = z + 0.2 + Math.random() * 0.6;
+      P.vx[k] = (Math.random() - 0.5) * 4; P.vy[k] = 1.5 + Math.random() * 4; P.vz[k] = (Math.random() - 0.5) * 4;
+      P.life[k] = 0.6 + Math.random() * 0.5; P.size[k] = 0.08 + Math.random() * 0.1;
+      P.r[k] = Math.min(1, t.c[0] / 255 * sh); P.g[k] = Math.min(1, t.c[1] / 255 * sh); P.b[k] = Math.min(1, t.c[2] / 255 * sh);
+    }
+  }
+  function updateParticles(dt) {
+    for (let i = pn - 1; i >= 0; i--) {
+      P.life[i] -= dt;
+      if (P.life[i] <= 0) { pn--; if (i !== pn) PF.forEach(k => P[k][i] = P[k][pn]); }     // remove trocando com o último
+    }
+    for (let i = 0; i < pn; i++) {
+      P.vy[i] -= 16 * dt;
+      P.x[i] += P.vx[i] * dt; P.y[i] += P.vy[i] * dt; P.z[i] += P.vz[i] * dt;
+      const gy = Math.floor(P.y[i] - P.size[i]);
+      if (P.vy[i] < 0 && solidAt(Math.floor(P.x[i]), gy, Math.floor(P.z[i]))) {            // quica no chão
+        P.y[i] = gy + 1 + P.size[i]; P.vy[i] = -P.vy[i] * 0.3; P.vx[i] *= 0.5; P.vz[i] *= 0.5;
+      }
+      pDummy.position.set(P.x[i], P.y[i], P.z[i]);
+      pDummy.scale.setScalar(P.size[i] * Math.min(1, P.life[i] * 3));
+      pDummy.updateMatrix(); partMesh.setMatrixAt(i, pDummy.matrix);
+      pCol.setRGB(P.r[i], P.g[i], P.b[i]); partMesh.setColorAt(i, pCol);
+    }
+    partMesh.count = pn;
+    partMesh.instanceMatrix.needsUpdate = true; partMesh.instanceColor.needsUpdate = true;
+  }
+
+  // ================= COORDENADAS (opcional) =================
+  let lastCoords = '';
+  function updateCoords() {
+    if (saved.coords !== true) return;
+    const s = 'X ' + Math.floor(player.pos.x) + '   Y ' + Math.floor(player.pos.y) + '   Z ' + Math.floor(player.pos.z);
+    if (s !== lastCoords) { lastCoords = s; coordsEl.textContent = s; }
+  }
+
   // ================= EFEITO 3D DE EXPLOSÃO =================
   // Onda de choque (duas cascas), anel no chão, faíscas com rastro e clarão; cada TNT que explode cria o seu efeito.
   const booms = [];
@@ -1220,6 +1571,142 @@
     boomFlashEl.style.opacity = flashMax > 0.01 ? flashMax.toFixed(3) : '0';
   }
 
+  // ================= FOGO (isqueiro: clicar na parte de cima de um bloco acende só o fogo, sem bloco) =================
+  // Chamas, fumaça e brasas em partículas na GPU (do arquivo "Bloco em chamas"), sem o bloco queimado:
+  // o fogo nasce sobre a face de cima do bloco clicado, ocupando o espaço de ar logo acima dele.
+  const FIRE_VERT = `
+    attribute vec3 aNorm; attribute vec4 aSeed; attribute float aRnd;
+    uniform float uTime,uScale,uInt,uMode,uSpeed,uHeight,uSize,uSpread,uDrift,uMin;
+    varying vec4 vCol;
+    void main(){
+      float t = fract(uTime*uSpeed*(0.75+0.5*aSeed.y) + aSeed.x);
+      float k = 0.35 + 0.65*uInt;
+      float h = uHeight*(0.55+0.75*aSeed.z)*k;
+      vec3 p = position;
+      p.y += pow(t,0.8)*h;
+      float f = clamp(p.y/max(h,0.001),0.0,1.0);
+      float taper = uMode<0.5 ? 0.7 : (uMode<1.5 ? 0.25 : 0.0);
+      p.xz *= 1.0 - taper*f;
+      float w = uTime*2.6 + aSeed.w*40.0;
+      float amp = uSpread*t;
+      p.x += sin(w + t*7.0 + aSeed.x*6.283)*amp;
+      p.z += cos(w*0.9 + t*6.0 + aSeed.y*6.283)*amp;
+      p += aNorm*sin(3.14159*t)*0.16*(1.0-abs(aNorm.y));
+      p.xz += (aSeed.zw-0.5)*t*uDrift + vec2(0.35,0.1)*t*t*uDrift;
+      vec3 col; float a; float s;
+      if(uMode<0.5){
+        col = mix(vec3(1.25,1.0,0.6), vec3(1.0,0.45,0.08), smoothstep(0.05,0.45,t));
+        col = mix(col, vec3(0.75,0.1,0.03), smoothstep(0.4,0.9,t));
+        a = 0.1*pow(1.0-t,1.3)*smoothstep(0.0,0.06,t);
+        s = uSize*(0.6+0.8*aRnd)*(1.0-t*0.55);
+      } else if(uMode<1.5){
+        col = mix(vec3(0.35,0.18,0.08), vec3(0.1,0.1,0.11), smoothstep(0.0,0.5,t));
+        a = 0.2*smoothstep(0.1,0.35,t)*(1.0-t);
+        s = uSize*(0.6+0.8*aRnd)*(0.5+t*2.0);
+      } else {
+        col = mix(vec3(1.2,0.75,0.3), vec3(1.0,0.3,0.05), t);
+        a = (1.0-t)*(0.65+0.35*sin(uTime*20.0+aSeed.x*50.0));
+        s = uSize*(0.6+0.8*aRnd);
+      }
+      float vis = step(aRnd, uInt);
+      vec4 mv = modelViewMatrix*vec4(p,1.0);
+      gl_PointSize = max(s*uScale/max(-mv.z,0.5), uMin)*vis;
+      gl_Position = projectionMatrix*mv;
+      vCol = vec4(col,a);
+    }`;
+  const FIRE_FRAG = `
+    varying vec4 vCol;
+    void main(){
+      float r = length(gl_PointCoord-0.5)*2.0;
+      if(r>1.0) discard;
+      gl_FragColor = vec4(vCol.rgb, vCol.a*pow(1.0-r,1.6));
+    }`;
+  const fireMats = [];
+  function fireMat(o) {                                       // materiais compartilhados por todas as fogueiras
+    const m = new THREE.ShaderMaterial({
+      vertexShader: FIRE_VERT, fragmentShader: FIRE_FRAG, transparent: true, depthWrite: false,
+      blending: o.add ? THREE.AdditiveBlending : THREE.NormalBlending,
+      uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uInt: { value: 1 }, uMode: { value: o.mode }, uSpeed: { value: o.speed },
+        uHeight: { value: o.height }, uSize: { value: o.size }, uSpread: { value: o.spread }, uDrift: { value: o.drift }, uMin: { value: 0 } }
+    });
+    fireMats.push(m); return m;
+  }
+  const FIRE_TYPES = [                                        // fumaça, chamas e brasas (na escala de 1 bloco)
+    { n: 36,  order: 1, flame: false, mat: fireMat({ mode: 1, add: false, speed: .22, height: 2.6, size: .55, spread: .18, drift: .6 }) },
+    { n: 360, order: 2, flame: true,  mat: fireMat({ mode: 0, add: true,  speed: .85, height: 1.7, size: .34, spread: .09, drift: .08 }) },
+    { n: 30,  order: 3, flame: false, mat: fireMat({ mode: 2, add: true,  speed: .18, height: 2.8, size: .05, spread: .25, drift: 1.1 }) }
+  ];
+  function fireGeometry(n, flame) {
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), seed = new Float32Array(n * 4), rnd = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 0.84; pos[i * 3 + 1] = 0; pos[i * 3 + 2] = (Math.random() - 0.5) * 0.84;   // sobre a face de cima
+      nor[i * 3 + 1] = flame ? 1 : 0;
+      for (let k = 0; k < 4; k++) seed[i * 4 + k] = Math.random();
+      rnd[i] = Math.random();
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('aNorm', new THREE.BufferAttribute(nor, 3));
+    g.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
+    g.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1));
+    return g;
+  }
+  // brilho alaranjado sobre o bloco e acima do fogo
+  const fireGlowTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+  })();
+  const glowPlaneGeo = new THREE.PlaneGeometry(2.4, 2.4);
+  const glowPlaneMat = new THREE.MeshBasicMaterial({ map: fireGlowTex, color: 0xff6a1f, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const glowSpriteMat = new THREE.SpriteMaterial({ map: fireGlowTex, color: 0xff7a2a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+
+  const MAX_FIRES = 16;
+  const fires = new Map();                                    // "x,y,z" do bloco de baixo -> { x, y, z, objs }
+  const fireKey = (x, y, z) => x + ',' + y + ',' + z;
+  function saveFires() { saved.fires = [...fires.values()].map(f => [f.x, f.y, f.z]); save(); }
+  function removeFire(key) {
+    const f = fires.get(key); if (!f) return;
+    f.objs.forEach(o => { scene.remove(o); if (o.isPoints) o.geometry.dispose(); });
+    fires.delete(key);
+  }
+  // Acende o fogo sobre o bloco (hx,hy,hz): só vale se o espaço de cima estiver livre
+  function addFire(hx, hy, hz, silent) {
+    const key = fireKey(hx, hy, hz);
+    if (fires.has(key) || !inBounds(hx, hy + 1, hz) || getB(hx, hy, hz) === 0 || getB(hx, hy + 1, hz) !== 0) return;
+    const objs = [], cx = hx + 0.5, cy = hy + 1.01, cz = hz + 0.5;
+    FIRE_TYPES.forEach(ft => {
+      const pts = new THREE.Points(fireGeometry(ft.n, ft.flame), ft.mat);
+      pts.position.set(cx, cy, cz); pts.frustumCulled = false; pts.renderOrder = ft.order;
+      scene.add(pts); objs.push(pts);
+    });
+    const gp = new THREE.Mesh(glowPlaneGeo, glowPlaneMat);
+    gp.rotation.x = -Math.PI / 2; gp.position.set(cx, hy + 1.03, cz); scene.add(gp); objs.push(gp);
+    const gs = new THREE.Sprite(glowSpriteMat);
+    gs.scale.set(3, 3, 1); gs.position.set(cx, hy + 1.6, cz); scene.add(gs); objs.push(gs);
+    fires.set(key, { x: hx, y: hy, z: hz, objs });
+    while (fires.size > MAX_FIRES) removeFire(fires.keys().next().value);   // limite: o mais antigo apaga
+    if (!silent) saveFires();
+  }
+  // Com o isqueiro: só a face de CIMA do bloco acende (o espaço acima dele não pode ter bloco)
+  function lightFire(hx, hy, hz) { addFire(hx, hy, hz, false); }
+  const fireFlick = t => 0.85 + 0.1 * Math.sin(t * 11.3) * Math.sin(t * 5.1 + 1) + 0.08 * Math.sin(t * 27.7 + 2) + 0.05 * Math.sin(t * 53.1);
+  function updateFires(dt, t) {
+    if (!fires.size) return;
+    const us = renderer.domElement.height / (2 * Math.tan(camera.fov * Math.PI / 360));
+    fireMats.forEach(m => { m.uniforms.uTime.value = t; m.uniforms.uScale.value = us; });
+    fireMats[2].uniforms.uMin.value = 2.5 * renderer.getPixelRatio();         // brasas nunca somem de tão pequenas
+    const f = fireFlick(t);
+    glowPlaneMat.opacity = 0.45 * f; glowSpriteMat.opacity = 0.3 * f;
+    let changed = false;
+    for (const [key, fr] of fires) {                                           // apaga se o bloco de baixo sumiu ou algo foi colocado em cima
+      if (getB(fr.x, fr.y, fr.z) === 0 || getB(fr.x, fr.y + 1, fr.z) !== 0) { removeFire(key); changed = true; }
+    }
+    if (changed) saveFires();
+  }
+  (saved.fires || []).forEach(f => { if (Array.isArray(f) && f.length === 3) addFire(f[0] | 0, f[1] | 0, f[2] | 0, true); });   // fogueiras salvas
+
   // ================= TNT (acende com o isqueiro: botão direito/toque rápido no TNT) =================
   const TNT = 6, FUSE = 2, BLAST = 5;   // BLAST = alcance máximo da cratera, em blocos
   const fuses = [];                                          // TNT acesos: { x, y, z, t, mesh }
@@ -1233,6 +1720,7 @@
   }
   function explode(cx, cy, cz) {
     spawnBoom(cx + 0.5, cy + 0.5, cz + 0.5);               // efeito 3D da explosão
+    playExplosion(Math.hypot(player.pos.x - cx, player.pos.y - cy, player.pos.z - cz));   // som da explosão
     // Cratera irregular: união de 3 a 6 elipsoides com tamanho, posição e achatamento aleatórios,
     // e borda "rasgada". Cada explosão gera uma forma diferente.
     const nb = 3 + ((Math.random() * 4) | 0);
@@ -1331,6 +1819,7 @@
       dir.set(Math.cos(ang), Math.sin(ang), 0.25).normalize(); // direção do sol no céu (a lua fica oposta)
       const up = dir.y;
       const light = sstep(-0.2, 0.05, up);                     // 1 = pleno dia, 0 = noite fechada
+      skyLight = light;                                        // a música escolhe o tema (dia/noite) por aqui
 
       // posição e brilho pulsante do sol e da lua
       const p = 0.5 + 0.5 * Math.sin(t * 2);
@@ -1351,6 +1840,7 @@
       skyScene.background.copy(skyCol); scene.fog.color.copy(skyCol);
       tint.copy(NIGHT_TINT).lerp(WHITE, light);
       mats.forEach(m => { if (m) m.color.copy(tint); });
+      partMat.color.copy(tint);                                // partículas também escurecem à noite
       hemiL.intensity = 0.2 + 0.65 * light;
       sunL.intensity = 0.1 + 0.8 * light;
 
@@ -1375,7 +1865,7 @@
       const sin = Math.sin(yaw), cos = Math.cos(yaw);
       player.vel.x = (-sin * f + cos * s) / len * SPEED;
       player.vel.z = (-cos * f - sin * s) / len * SPEED;
-      if ((keys.Space || touchJump) && player.onGround) { player.vel.y = JUMP; player.onGround = false; }
+      if ((keys.Space || touchJump) && player.onGround) { player.vel.y = JUMP; player.onGround = false; if (!flying) playJump(); }
     } else { player.vel.x = player.vel.z = 0; }
     if (flying && locked) player.vel.y = (((keys.Space || touchJump) ? 1 : 0) - ((keys.ShiftLeft || keys.ShiftRight || touchDown) ? 1 : 0)) * 6;
     else if (flying) player.vel.y = 0;
@@ -1393,6 +1883,16 @@
     }
 
     // Câmera nos "olhos" do jogador
+    // passos e pouso: o som depende do bloco que o jogador pisa
+    if (player.onGround) {
+      if (airTime > 0.3 && locked && !flying) playStep(blockBelow(), 1.6);   // pouso depois de cair/pular
+      airTime = 0; groundT = 0.12;
+    } else { airTime += dt; groundT -= dt; }
+    if (locked && !flying && groundT > 0) {
+      const hv = Math.hypot(player.vel.x, player.vel.z);
+      if (hv > 0.5) { stepDist += hv * dt; if (stepDist >= 1.9) { stepDist = 0; playStep(blockBelow(), 1); } }
+      else stepDist = 1.4;                                                    // parado: o 1º passo sai logo ao andar
+    }
     camera.position.set(player.pos.x, player.pos.y + EYE, player.pos.z);
     if (boomShake > 0.001) {                                   // tremor causado por explosões próximas
       camera.position.x += (Math.random() - 0.5) * boomShake; camera.position.y += (Math.random() - 0.5) * boomShake; camera.position.z += (Math.random() - 0.5) * boomShake;
@@ -1410,6 +1910,10 @@
     updateChunks();
     updateFuses(dt);
     updateBooms(dt * 60);
+    updateParticles(dt);
+    updateFires(dt, now / 1000);
+    musicTick();
+    updateCoords();
     updateSheep(dt, now / 1000);
     updateHens(dt, now / 1000);
     updateSky(dt, now / 1000);
